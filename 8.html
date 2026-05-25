@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Прямокутний трикутник</title>
+</head>
+<body>
+
+<h3>Обчислення площі та гіпотенузи</h3>
+
+<label>Введіть катет a:</label>
+<input type="text" id="a"><br><br>
+
+<label>Введіть катет b:</label>
+<input type="text" id="b"><br><br>
+
+<button id="solve">Обчислити</button>
+
+<p id="result"></p>
+
+<script>
+    let btn = document.getElementById("solve");
+    btn.addEventListener("click", solveTriangle);
+
+    function solveTriangle() {
+        let a = parseFloat(document.getElementById("a").value);
+        let b = parseFloat(document.getElementById("b").value);
+        let result = document.getElementById("result");
+
+        if (isNaN(a) || isNaN(b)) {
+            result.innerHTML = "Введіть числові значення!";
+        }
+        else if (a <= 0 || b <= 0) {
+            result.innerHTML = "Катети повинні бути додатні!";
+        }
+        else {
+            let S = (a * b) / 2;
+            let c = Math.sqrt(a * a + b * b);
+
+            result.innerHTML =
+                "Площа S = " + S.toFixed(2) + "<br>" +
+                "Гіпотенуза c = " + c.toFixed(2);
+        }
+    }
+</script>
+
+</body>
+</html>

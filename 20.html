@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>4 степінь за 2 операції</title>
+</head>
+<body>
+
+<h3>Піднесення числа до 4 степеня</h3>
+
+<input type="text" id="num">
+<button id="btn">Обчислити</button>
+
+<p id="result"></p>
+
+<script>
+    let btn = document.getElementById("btn");
+    btn.addEventListener("click", powerFour);
+
+    function powerFour() {
+        let x = parseFloat(document.getElementById("num").value);
+        let result = document.getElementById("result");
+
+        if (isNaN(x)) {
+            result.innerHTML = "Введіть число!";
+        } else {
+            let t = x * x;       
+            let power = t * t;  
+
+            result.innerHTML = "x^4 = " + power;
+        }
+    }
+</script>
+
+</body>
+</html>

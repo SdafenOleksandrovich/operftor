@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Мікроекономічний калькулятор</title>
+</head>
+<body>
+
+<h2>Інтерактивний калькулятор з мікроекономіки</h2>
+
+<label>Оберіть тип задачі:</label>
+<select id="type">
+    <option value="revenue">Виручка (TR = P × Q)</option>
+    <option value="profit">Прибуток (π = TR − TC)</option>
+    <option value="averageCost">Середні витрати (AC = TC / Q)</option>
+    <option value="marginalRevenue">Граничний дохід (MR = ΔTR / ΔQ)</option>
+</select>
+
+<br><br>
+
+<label>Введіть перше значення:</label>
+<input type="text" id="value1"><br><br>
+
+<label>Введіть друге значення:</label>
+<input type="text" id="value2"><br><br>
+
+<button id="calculate">Обчислити</button>
+
+<p id="result"></p>
+
+<script>
+    let btn = document.getElementById("calculate");
+    btn.addEventListener("click", calculate);
+
+    function calculate() {
+        let type = document.getElementById("type").value;
+        let v1 = parseFloat(document.getElementById("value1").value);
+        let v2 = parseFloat(document.getElementById("value2").value);
+        let result = document.getElementById("result");
+
+        if (isNaN(v1) || isNaN(v2)) {
+            result.innerHTML = "Введіть числові значення!";
+            return;
+        }
+
+        let answer;
+
+        if (type === "revenue") {
+            answer = v1 * v2;
+            result.innerHTML = "Виручка TR = " + answer;
+        }
+        else if (type === "profit") {
+            answer = v1 - v2;
+            result.innerHTML = "Прибуток π = " + answer;
+        }
+        else if (type === "averageCost") {
+            answer = v1 / v2;
+            result.innerHTML = "Середні витрати AC = " + answer;
+        }
+        else if (type === "marginalRevenue") {
+            answer = v1 / v2;
+            result.innerHTML = "Граничний дохід MR = " + answer;
+        }
+    }
+</script>
+
+</body>
+</html>

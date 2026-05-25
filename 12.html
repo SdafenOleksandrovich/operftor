@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Середнє арифметичне цифр</title>
+</head>
+<body>
+
+<h3>Введіть двоцифрове число</h3>
+
+<input type="text" id="num">
+<button id="btn">Обчислити</button>
+
+<p id="result"></p>
+
+<script>
+    let btn = document.getElementById("btn");
+    btn.addEventListener("click", calculate);
+
+    function calculate() {
+        let num = parseInt(document.getElementById("num").value);
+        let result = document.getElementById("result");
+
+        if (isNaN(num)) {
+            result.innerHTML = "Введіть число!";
+        }
+        else if (num < 10 || num > 99) {
+            result.innerHTML = "Число повинно бути двоцифровим!";
+        }
+        else {
+            let tens = Math.floor(num / 10);   
+            let ones = num % 10;               
+            let average = (tens + ones) / 2;
+
+            result.innerHTML =
+                "Перша цифра: " + tens + "<br>" +
+                "Друга цифра: " + ones + "<br>" +
+                "Середнє арифметичне: " + average;
+        }
+    }
+</script>
+
+</body>
+</html>

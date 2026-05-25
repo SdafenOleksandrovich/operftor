@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
+
+<button id="taskA">Розв'язати (a)</button>
+<p id="resultA"></p>
+
+<script>
+    let btnA = document.getElementById("taskA");
+
+    btnA.addEventListener("click", taskA);
+
+    function taskA() {
+        let s = 14;
+        let k = -3;
+
+        let d = s + 1;
+        s = d;
+        k = 2 - s;
+
+        document.getElementById("resultA").innerHTML =
+            "Після виконання:<br> s = " + s + "<br> k = " + k;
+    }
+</script>
+
+</body>
+</html>
